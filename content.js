@@ -64,7 +64,7 @@ const productDetails = {
 };
 const featuredIds=['sc200z','sc100z','ssdb'];
 const photoJpegs = new Set(['manual-panel','keypad','drive','drive-motor','rollers','call-panel','brake','ssdb','pulley','guard','frame','motors','floor']);
-const assetPath = name => 'assets/'+name;
+const assetPath = name => '/assets/'+name;
 const originalAsset = key => assetPath('products/original/'+key+(photoJpegs.has(key)?'.jpg':'.png'));
 const productAsset = key => ['welding','laser','sensor'].includes(key)?originalAsset(key):assetPath('products/'+key+'.jpg');
 const sceneAsset = id => assetPath(id+'.jpg');
