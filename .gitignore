@@ -1,0 +1,17 @@
+# Only the static preview and its assets belong in this repository.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/site.css
+!/site.js
+!/content.js
+!/assets/
+/assets/**
+!/assets/*.jpg
+!/assets/mark.svg
+!/assets/products/
+!/assets/products/*.jpg
+!/assets/products/original/
+!/assets/products/original/*.png
+!/assets/products/original/*.jpg
