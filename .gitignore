@@ -1,6 +1,7 @@
 # Publish only the static site, its assets and hosting configuration.
 /*
 !/.gitignore
+!/.gitattributes
 !/.nojekyll
 !/CNAME
 !/robots.txt
@@ -47,6 +48,9 @@
 /assets/**
 !/assets/*.jpg
 !/assets/mark.svg
+!/assets/downloads/
+!/assets/downloads/Liuhe-Hoist-Enquiry-EN.pdf
+!/assets/downloads/Liuhe-Hoist-Enquiry-ZH.pdf
 !/assets/products/
 !/assets/products/*.jpg
 !/assets/products/original/
