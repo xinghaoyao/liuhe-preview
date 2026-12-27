@@ -4,6 +4,9 @@ const t = (english, chinese) => en ? english : chinese;
 const page = document.body.dataset.page;
 const home = t('/', '/zh/');
 const catalog = home + 'products/';
+const industrial = home + 'industrial-elevators/';
+const facilityFor = id=>facilities.find(f=>f.id===id);
+const industrialName=t('Industrial elevators','工业电梯');
 const $ = (selector, root=document) => root.querySelector(selector);
 const all = (selector, root=document) => Array.from(root.querySelectorAll(selector));
 const productUrls = JSON.parse($('#product-urls').textContent);
@@ -61,7 +64,7 @@ function buildNavigation(){
   let last;
   const watch = ()=>{
     const y = $('#topbar').offsetHeight + Math.min(170,innerHeight*.24);
-    const id = scrollY>0 && scrollY+innerHeight >= document.documentElement.scrollHeight - 2 ? 'contact' :
+    const id = page==='industrial'?'industrial-intro':scrollY>0 && scrollY+innerHeight >= document.documentElement.scrollHeight - 2 ? 'contact' :
       sections.filter(s=>s.getBoundingClientRect().top<=y).at(-1)?.id || (page==='home'?'home':'products');
     if(id===last)return;
     last=id;
@@ -80,7 +83,21 @@ function buildHero(){
   let slide=0;
   const hero=$('.hero'),story=$('#hero-story'),initial=story.innerHTML;
   const images=[$('.hero-photo')];
-  const ticks=scenarios.map((s,i)=>{
+  const highlights=scenarios.map(s=>({...s}));
+  highlights[0].label=t('Construction hoists and industrial elevators','施工升降机与工业电梯');
+  Object.assign(highlights.find(s=>s.id==='bridge'),{
+    label:t('Industrial elevators · Bridges','工业电梯 · 桥塔巡检'),
+    title:t('Inside the<br>bridge pylon','从桥面到<br>塔内检修平台'),
+    summary:t('A permanent elevator takes maintenance teams from the bridge deck to cable anchorages and monitoring equipment.','桥梁通车后，养护人员可携带检测仪器，<br>乘梯前往塔内各处巡检。'),
+    action:t('Bridge access','查看桥塔应用')
+  });
+  Object.assign(highlights.find(s=>s.id==='chimney'),{
+    label:t('Industrial elevators · Chimneys','工业电梯 · 烟囱检修'),
+    title:t('Chimney<br>access','通往高处的<br>烟气监测平台'),
+    summary:t('Technicians travel from the chimney base to elevated platforms to collect samples and service monitoring equipment.','连接筒底入口与高处监测点，<br>方便检修人员开展采样和仪器维护。'),
+    action:t('Chimney access','查看烟囱应用')
+  });
+  const ticks=highlights.map((s,i)=>{
     if(i){
       const image = new Image();
       image.className='hero-photo';
@@ -98,10 +115,10 @@ function buildHero(){
     return button;
   });
   function show(index){
-    const n=scenarios.length;
+    const n=highlights.length;
     const i=(index+n)%n;
     if(slide===i)return;
-    const s=scenarios[i];
+    const s=highlights[i];
     // Off-screen slides should not compete with the initial product photo.
     if(images[i].hidden){
       images[i].src=sceneAsset(s.id);
@@ -114,8 +131,9 @@ function buildHero(){
     story.classList.remove('appear');
     story.innerHTML = i===0?initial:
       '<div class="kicker">'+s.label+'</div><h1>'+s.title+'</h1><p>'+s.summary+'</p>'+
-      '<div class="hero-actions"><a class="btn light" href="#solution/'+s.id+'">'+t('View solution','查看方案')+icon()+'</a>'+
+      '<div class="hero-actions"><a class="btn light" href="'+(s.action?industrial+'#':'#solution/')+s.id+'">'+(s.action||t('View solution','查看方案'))+icon()+'</a>'+
       '<a class="btn glass" href="#contact">'+t('Contact us','联系我们')+icon('out')+'</a></div>';
+    $('#slide-note').hidden=i===0;
     void story.offsetWidth;
     story.classList.add('appear');
   }
@@ -150,6 +168,7 @@ function buildSections(){
     $('#application-photo').replaceChildren(img);
   }));
   const copy=$('#copy-address');
+  if(!copy)return;
   const label=copy.innerHTML;
   let timer;
   copy.onclick=async function(){
@@ -175,6 +194,7 @@ function hrefFor(path){
   const [kind,id]=path.split('/');
   if(kind==='model')return Object.hasOwn(productUrls,id)?productUrls[id]:catalog;
   if(kind==='catalog')return catalog+(id?'#catalog/'+id:'');
+  if(kind==='industrial')return industrial+(facilityFor(id)?'#'+id:'');
   if(['home','products','solutions','about','support','news'].includes(path)&&page!=='home')return home+'#'+path;
   return '#'+path;
 }
@@ -309,9 +329,12 @@ function initViewer(){
 }
 
 function solutionView(s){
+  const facility=facilityFor(s.id);
+  const link=facility?'<a class="permanent-link" href="'+hrefFor('industrial/'+s.id)+'">'+icon(s.id,'facility-icon')+
+    '<span><strong>'+industrialName+'</strong><small>'+facility.title+'</small></span>'+icon('out')+'</a>':'';
   return heading(s.label,t('Applications','解决方案'))+'<img class="picture scene" style="object-position:'+s.position+' center" src="'+sceneAsset(s.id)+'" alt="'+escapeText(s.alt)+t(' (illustration)','，场景示意')+'">'+
     '<p>'+s.summary+'</p><p>'+s.details+'</p><h3 class="subtitle">'+t('Related products','相关产品')+'</h3>'+
-    s.related.map(id=>{const f=families.find(x=>x.id===id);return row('catalog/'+f.id,f.title,f.range)}).join('')+consult(s.label);
+    s.related.map(id=>{const f=families.find(x=>x.id===id);return row('catalog/'+f.id,f.title,f.range)}).join('')+link+consult(s.label);
 }
 function serviceView(s){
   return heading(s.title,t('Service &amp; support','服务支持'))+'<p>'+s.body+'</p><h3 class="subtitle">'+t('What to include in your enquiry','咨询时可以准备')+'</h3><ul class="item-list">'+
@@ -337,6 +360,10 @@ function searchTerms(m){
 }
 
 const searchIndex = [
+  ['industrial',industrialName,t('Permanent access for inspection and maintenance','工业设施的长期检修通道'),
+   'industrial elevators industrial lifts permanent elevators maintenance elevators service lift 工业电梯 工业升降机 工业梯 工业用电梯 固定式电梯 永久性电梯 检修电梯 永久安装型工业电梯 设施运维 巡检电梯'],
+  ...facilities.map(f=>['industrial/'+f.id,f.title,industrialName+' · '+f.label,
+    [f.keywords,f.description,f.from,f.to,f.en,'工业电梯 industrial elevators'].join(' ')]),
   ...models.map(m=>{
     const d=productDetails[m.id];
     const fields=[m.family.title,m.description,searchTerms(m),d?.height,d?.capacity,d?.speed,...(d?.specs||[]).flat(),...(d?.points||[]).flat()];
@@ -358,7 +385,7 @@ function bindSearch(){
     lastQuery=input.value;
     const q=normalize(lastQuery);
     if(!q){
-      const suggestions=['SC200/200Z','SC100/100Z','SC120/120Z','SSDB',t('Spare parts','配件'),t('Maintenance','维保')];
+      const suggestions=[industrialName,'SC200/200Z','SC100/100Z','SC120/120Z','SSDB',t('Spare parts','配件'),t('Maintenance','维保')];
       list.innerHTML='<p>'+t('Popular searches','热门搜索')+'</p><div class="suggestions">'+
         suggestions.map(word=>'<a href="#search">'+word+'</a>').join('')+'</div>';
       all('.suggestions a',list).forEach(a=>a.onclick=e=>{e.preventDefault();input.value=a.textContent;update();input.focus()});
@@ -419,12 +446,13 @@ function renderView(restoring=false){
   }
   lastPath=path;
   const html=viewFor(path);
-  const section=path&&document.getElementById(path);
+  const section=page==='industrial'&&facilityFor(path)?$('#uses'):path&&document.getElementById(path);
   const familyFilter=page==='catalog'&&catalogRoute(path);
   const anchor=html||familyFilter||section?location.hash:'';
   all('a.lang-switch').forEach(link=>{link.hash=anchor});
   if(!html){
     if(panel.open)panel.close();
+    if(page==='industrial')window.industrialUI?.sync(path);
     if(page==='catalog'&&(familyFilter||!path))filterCatalog(path);
     if(restoring)return;
     if(familyFilter)($('#catalog')||$('a[data-filter]'))?.scrollIntoView();

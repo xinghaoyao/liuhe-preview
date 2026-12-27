@@ -1,0 +1,216 @@
+:root{--ocean:#073469;--cerulean:#0073c5;--sky:#54c2fa}
+.facility-icon{display:block;width:46px;height:46px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.image-note{display:block;color:white;position:absolute;right:24px;bottom:18px;font-size:13px;letter-spacing:.04em;text-shadow:0 2px 6px #001b38;z-index:1}
+/* Permanent industrial elevators */
+.permanent-hero{position:relative;isolation:isolate;min-height:clamp(455px,37vw,705px);background:#082d59;color:#fff;display:flex;align-items:center;padding:68px 0 74px;overflow:hidden}
+.permanent-hero .panorama,.permanent-hero:after{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.permanent-hero .panorama{object-fit:cover;object-position:65% 0%}
+.permanent-hero:after{content:"";background:linear-gradient(90deg,rgba(1,25,56,.91),rgba(0,37,84,.75) 30%,rgba(3,44,86,.18) 63%,transparent 84%),linear-gradient(0deg,#021b3d85,transparent 25%)}
+.permanent-hero .kicker,.inquiry .kicker{color:#fff}
+.permanent-hero .kicker:before,.inquiry .kicker:before{background:var(--sky)}
+.permanent-hero h1{font-size:clamp(62px,5.25vw,100px);font-weight:650;line-height:1.17;margin:21px 0 20px;letter-spacing:.035em}
+.permanent-hero p{color:#f3f8fc;font-size:clamp(17px,1.27vw,21px);line-height:1.9;text-wrap:pretty;max-width:49%}
+.permanent-hero .image-note{right:max(7vw,calc((100vw - 1450px)/2));bottom:24px}
+.point-down{transform:rotate(90deg)}
+.uses{padding-top:clamp(48px,4.25vw,78px)}
+.uses .section-head{margin-bottom:28px}
+.facility-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #c1d0df}
+.facility-bar a{position:relative;display:flex;gap:16px;justify-content:center;align-items:center;width:100%;padding:18px 0 21px;font-size:clamp(18px,1.44vw,23px);font-weight:550;color:#42566b;background:white;transition:color .25s,background .25s}
+.facility-bar a+a:before{content:"";position:absolute;left:0;top:28%;height:44%;width:1px;background:var(--line)}
+.facility-bar a:after{content:"";position:absolute;left:0;bottom:-1px;right:0;background:var(--blue);height:4px;transform:scaleX(0);transition:transform .28s}
+.facility-bar a[aria-selected=true],.facility-bar a:hover{color:var(--blue)}
+.facility-bar a:hover{background:#f4f8fc}
+.facility-bar a[aria-selected=true]:after{transform:scaleX(1)}
+.facility-bar a[aria-selected=false] .detail{stroke:currentColor}
+.facility-bar a:focus-visible{outline-offset:-4px}
+.facility-bar .facility-icon{width:52px;height:52px}
+.facility-panel{display:grid;grid-template-columns:52% 1fr;gap:6%;margin-top:42px;align-items:center}
+/* A fragment link should keep the application selector above the drawing in view. */
+.facility-panel[role="tabpanel"]{scroll-margin-top:165px}
+.facility-panel:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+.facility-en{color:var(--blue);font:600 13px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.13em}
+.facility-text h3{font-size:clamp(26px,2.25vw,38px);line-height:1.4;margin:8px 0 16px;letter-spacing:.02em;font-weight:600}
+.facility-text p{font-size:clamp(16px,1.14vw,19px);line-height:1.95;color:#3c5269}
+.facility-text dl{font-size:16px;line-height:1.75;margin:24px 0 17px;border-top:1px solid var(--line)}
+.facility-text dl>div{display:grid;grid-template-columns:5.4em 1fr;gap:8px;border-bottom:1px solid var(--line);padding:13px 0}
+.facility-text dt{color:var(--muted)}
+.facility-text dd{margin:0;font-weight:500}
+.discuss:hover .ico{translate:0 3px}
+.access-drawing{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 25%,#124983 0,#083865 40%,#052859 100%);color:white}
+.access-drawing:before{display:block;position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(#d3eef70e 1px,transparent 1px),linear-gradient(90deg,#d3eef70e 1px,transparent 1px);background-size:4.75% 7.43%}
+.access-drawing>svg{display:block;width:100%;height:auto;overflow:hidden}
+.access-drawing figcaption{position:absolute;top:5%;left:5%;display:flex;gap:8px;align-items:center;font-weight:450;letter-spacing:.055em;color:#d2e8ff;font-size:clamp(11px,.95vw,15px)}
+.access-drawing figcaption:before{content:"";width:19px;height:3px;background:#5beafd}
+.access-drawing .structure{fill:none;stroke:#c5e3ff;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+.access-drawing .solid{fill:#103f72}
+.access-drawing .shade{fill:#1d558b}
+.access-drawing .floor,.access-drawing .blade{fill:#396ea0}
+.access-drawing .rail,.access-drawing .wire{stroke-width:1.2}
+.access-drawing .span{stroke:#c5ebfa;stroke-width:1.18;opacity:.7}
+.access-drawing .soft{opacity:.6;stroke-width:1}
+.access-drawing .faint{opacity:.46}
+.access-drawing .distant{opacity:.28}
+.access-drawing .leader{fill:none;stroke:#86f1ff;stroke-width:1.6;stroke-dasharray:5 5}
+.access-drawing .dot{fill:#fff;stroke:#32e4fa;stroke-width:3}
+.access-drawing .pulse{fill:#26ebff;fill-opacity:.35}
+.access-drawing .route-shadow{stroke:#12caff;stroke-width:13;opacity:.25}
+.access-drawing .route-path{stroke:#55ecff;stroke-width:4.5;stroke-dasharray:1;animation:draw-height .8s ease-out both}
+.access-drawing .label-bg{fill:#04274c;fill-opacity:.87}
+.access-drawing text{fill:#fff;letter-spacing:.045em;font-family:var(--type);font-size:22px;font-weight:500}
+@keyframes draw-height{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.inquiry{background:#062d5f;color:#fff}
+.inquiry-grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,53fr);gap:8%}
+.inquiry h2{font-size:clamp(30px,2.7vw,49px);word-break:keep-all}
+.inquiry p{font-size:17px;color:#d9eafa;line-height:1.95}
+.inquiry-intro p{margin:22px 0 30px;max-width:24em}
+.office{border-top:1px solid #ffffff38;padding-top:18px;margin-top:23px;color:#cce2f5;line-height:1.85;font-size:15px}
+.office .text-link{display:flex;color:#fff;gap:10px;font-size:14px}
+.office .ico{width:16px;height:16px}
+.inquiry-intro a{display:flex;align-items:center;gap:14px;width:fit-content;margin:8px 0}
+.inquiry-intro a:hover{color:var(--sky)}
+.inquiry-intro a .ico{width:21px;height:21px;color:#9edbff}
+.tel-line{font:550 clamp(24px,2vw,34px)/1.35 var(--mono)}
+.mail-line{font-size:17px}
+#inquiry-form{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px 24px}
+#inquiry-form label{display:grid;min-width:0;gap:7px;font-size:15px;line-height:1.6;letter-spacing:.02em}
+#inquiry-form .full{grid-column:1/-1}
+#inquiry-form input,#inquiry-form textarea,#inquiry-form select{display:block;border:1px solid #7891ad;border-radius:0;min-width:0;max-width:100%;width:100%;font:400 16px/1.55 var(--type);padding:12px 15px;background:#0c386b;color:white}
+#inquiry-form select{border-radius:0;cursor:pointer;appearance:none;padding-right:35px;background:linear-gradient(45deg,transparent 49%,#cde0f2 50%) calc(100% - 20px) 53%/6px 6px no-repeat,linear-gradient(-45deg,transparent 49%,#cde0f2 50%) calc(100% - 14px) 53%/6px 6px no-repeat,#0c386b}
+#inquiry-form select option{background:#fff;color:var(--ink)}
+#inquiry-form select:focus-visible,#inquiry-form textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#inquiry-form textarea{resize:vertical;min-height:102px}
+#inquiry-form ::placeholder{color:#bdd0e4;font-size:14px}
+#inquiry-form button{font-size:15px;gap:18px;min-height:48px}
+#inquiry-form .privacy{font-size:14px;color:#cedff2;margin-top:-9px;line-height:1.75}
+.form-buttons{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:1100px){
+ .permanent-hero .image-note{right:5%}
+ .facility-panel{grid-template-columns:48% 1fr;gap:5%;margin-top:34px}
+ .facility-text dl{font-size:15px;margin-block:18px 13px}
+ .facility-text dl>div{grid-template-columns:5em 1fr;padding:10px 0}
+ .facility-text p{font-size:16px;line-height:1.85}
+ .inquiry-grid{grid-template-columns:minmax(0,37fr) minmax(0,58fr);gap:5%}
+ #inquiry-form{gap:17px}
+ .inquiry h2{font-size:28px}
+ .inquiry p{font-size:16px}
+ .wide-break{display:initial}
+}
+@media(max-width:850px){
+ .permanent-hero{min-height:400px}
+ .permanent-hero h1{font-size:53px}
+ .permanent-hero .hero-actions .btn{min-width:132px}
+ .permanent-hero p{font-size:16px}
+ .facility-panel{grid-template-columns:1fr;gap:28px}
+ .facility-text{max-width:100%;width:100%}
+ .facility-bar a{font-size:17px;gap:10px}
+ .facility-bar .facility-icon{width:42px;height:42px}
+ .inquiry-grid{grid-template-columns:1fr;gap:32px}
+ .inquiry-intro p{margin:13px 0 17px;max-width:100%}
+}
+@media(max-width:700px){
+ .permanent-hero{min-height:clamp(455px,65svh,600px);padding:180px 0 57px;align-items:flex-end}
+ .permanent-hero .panorama{object-position:69% center}
+ .permanent-hero .image-note{font-size:11px;bottom:12px;right:5.5vw}
+ .permanent-hero:after{background:linear-gradient(0deg,#031f44f7,#052b5bd9 37%,#06295110 82%),linear-gradient(90deg,#031d46a1,transparent 73%)}
+ .permanent-hero h1{font-size:clamp(43px,11vw,57px);margin:13px 0 11px}
+ .permanent-hero p{font-size:16px;max-width:23em;line-height:1.8}
+ .permanent-hero .hero-actions{gap:12px}
+ .permanent-hero .hero-actions .btn{min-width:130px}
+ .uses{padding-block:38px 43px}
+ .uses h2{font-size:26px}
+ .switch-type{font-size:13px}
+ .uses .section-head{margin-bottom:16px;align-items:center}
+ .facility-bar a{flex-direction:column;gap:5px;padding:12px 0 14px;font-size:15px}
+ .facility-bar .facility-icon{width:42px;height:42px}
+ .facility-bar a[aria-selected=true]:after{height:3px}
+ .facility-panel{margin-top:23px;gap:24px}
+ .facility-en{font-size:11px}
+ .facility-text h3{font-size:24px;margin:5px 0 10px}
+ .facility-text p{font-size:16px}
+ .facility-text dl{font-size:14px}
+ .facility-text dd{text-wrap:pretty}
+ .facility-text dl>div{grid-template-columns:4.4em 1fr}
+ .inquiry h2{font-size:27px}
+ #inquiry-form label{font-size:14px}
+ #inquiry-form input,#inquiry-form select,#inquiry-form textarea{padding:11px}
+ #inquiry-form select{padding-right:31px}
+ #inquiry-form{gap:17px 12px}
+ #inquiry-form ::placeholder{font-size:13px}
+ #inquiry-form button{gap:10px;padding-inline:15px;font-size:14px}
+ #inquiry-form button .ico{width:18px;height:18px}
+ #inquiry-form .privacy{font-size:13px}
+ .form-buttons{gap:10px}
+}
+@media(max-width:365px){
+ .switch-type{display:none}
+ .facility-bar a{font-size:14px}
+ #inquiry-form button{padding:10px;font-size:14px}
+ #inquiry-form .privacy{margin-top:-5px}
+ .permanent-hero .hero-actions .btn{padding-inline:12px;min-width:120px}
+}
+
+@media(min-width:701px) and (max-width:840px){
+ .wide-break{display:none}
+}
+@media(max-width:700px){
+ .office{margin-top:16px;padding-top:14px;font-size:14px}
+ .facility-text dl{margin-bottom:12px}
+ .access-drawing text{font-size:25px}
+ .wide-break{display:none}
+}
+@media(max-width:365px){
+ .access-drawing figcaption{font-size:10px;left:3.5%;top:4%;gap:5px}
+ .access-drawing figcaption:before{width:13px}
+ .access-drawing text{font-size:27px}
+}
+
+/* The English route names are longer than the Chinese labels. */
+.permanent-hero .hero-actions{flex-wrap:wrap}
+.permanent-hero .hero-actions .btn{white-space:nowrap}
+.facility-bar a{line-height:1.24;text-align:center}
+.facility-bar a span{text-wrap:balance}
+.facility-panel,.facility-text,.inquiry-intro{min-width:0}
+.facility-text,.inquiry-intro{overflow-wrap:anywhere}
+.facility-text h3{text-wrap:balance}
+html:lang(en) .permanent-hero h1{letter-spacing:-.04em;font-size:clamp(54px,5.1vw,96px);line-height:1.02}
+html:lang(en) .permanent-hero p,html:lang(en) .facility-text p,html:lang(en) .inquiry p{line-height:1.64}
+html:lang(en) .permanent-hero p{max-width:min(47%,29em)}
+html:lang(en) .facility-bar a{padding-inline:10px;gap:10px;font-size:clamp(16px,1.22vw,22px)}
+html:lang(en) .facility-text h3{letter-spacing:-.025em;line-height:1.2}
+html:lang(en) .facility-text dl>div{grid-template-columns:5.7em 1fr;line-height:1.55}
+html:lang(en) .access-drawing text{letter-spacing:0;font-size:23px}
+html:lang(en) .access-drawing figcaption{letter-spacing:.01em;left:3.3%;font-size:clamp(10px,.95vw,14px)}
+html:lang(en) .access-drawing figcaption:before{width:11px}
+html:lang(en) .inquiry h2{word-break:normal;text-wrap:balance}
+.inquiry .tel-line,.inquiry .mail-line{max-width:100%}
+.form-buttons button{padding-inline:18px}
+@media(max-width:960px){
+ html:lang(en) .facility-bar a{flex-direction:column;gap:7px;font-size:16px;justify-content:flex-start}
+ html:lang(en) .uses .section-head{justify-content:space-between;align-items:flex-end;gap:14px}
+ html:lang(en) .switch-type{white-space:nowrap}
+ html:lang(en) .permanent-hero p{max-width:min(65%,29em)}
+}
+@media(max-width:700px){
+ .inquiry-intro .mail-line{font-size:16px;gap:10px}
+ html:lang(en) .permanent-hero h1{font-size:clamp(40px,10.5vw,54px);max-width:9em}
+ html:lang(en) .permanent-hero p{max-width:26em}
+ html:lang(en) .permanent-hero .hero-actions .btn{gap:10px;font-size:14px;padding-inline:13px;min-width:0}
+ html:lang(en) .uses .section-head{display:block}
+ html:lang(en) .uses .switch-type{display:inline-flex;margin-top:7px}
+ html:lang(en) .facility-bar a{padding-inline:3px;font-size:clamp(13px,3.4vw,16px)}
+ html:lang(en) .facility-text dl>div{grid-template-columns:5.5em 1fr}
+ html:lang(en) .access-drawing figcaption{top:auto;bottom:1.5%;left:3%;gap:6px}
+ #inquiry-form .form-buttons button{gap:7px;padding-inline:10px}
+}
+@media(max-width:375px){
+ html:lang(en) .permanent-hero .hero-actions .btn,#inquiry-form .form-buttons button{font-size:13px;padding-inline:8px;gap:5px}
+ html:lang(en) .permanent-hero .hero-actions{gap:8px}
+ html:lang(en) .permanent-hero .hero-actions .ico{width:16px}
+ #inquiry-form{grid-template-columns:1fr}
+ .inquiry-intro .mail-line{font-size:15px}
+}
+@media print{
+ .facility-bar,.permanent-hero .hero-actions,.inquiry form,.uses .switch-type,.discuss{display:none}
+ .uses .facility-panel[hidden]{display:grid!important}
+ .facility-panel{break-inside:avoid}
+}

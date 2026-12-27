@@ -10,9 +10,17 @@
 !/site.js
 !/content.js
 !/content.en.js
+!/industrial.js
+!/industrial.css
+!/industrial-elevators/
+/industrial-elevators/*
+!/industrial-elevators/index.html
 !/zh/
 /zh/*
 !/zh/index.html
+!/zh/industrial-elevators/
+/zh/industrial-elevators/*
+!/zh/industrial-elevators/index.html
 !/zh/products/
 !/products/
 /products/**

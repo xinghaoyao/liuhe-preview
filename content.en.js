@@ -128,7 +128,7 @@ const scenarios = [
    details:'Chimney diameter, platform positions and the construction schedule all affect hoist selection. Send a cross-section drawing, the work schedule and the transport requirements for each stage so our team can review site conditions.',related:['people','material']}
 ];
 const services = [
-  {id:'planning',title:'Hoist selection',intro:'Choose equipment and accessories for your site.',body:'Tell us whether you need to move people, building materials or warehouse goods. Our engineers review the lifting height, landings, available space and trip frequency to identify a suitable series and configuration.',items:['Project location and duration','Floor heights, a site plan or a building elevation','Who or what the hoist will carry, load dimensions, weight and trip frequency']},
+  {id:'planning',title:'Equipment selection',intro:'Choose a hoist or elevator for your site.',body:'Tell us whether you need temporary access during construction, permanent access for inspection and maintenance, or a lift for warehouse goods. We review travel height, landing positions, clearances and frequency of use to identify a suitable configuration.',items:['Project location and phase','Landing elevations, a site plan or an elevation drawing','Number of passengers, load dimensions and weight, and trips per hour']},
   {id:'installation',title:'Installation and delivery',intro:'Coordinate site access, delivery and installation.',body:'The project team reviews the equipment model and site conditions to confirm the scope of delivery and installation. Share your project schedule so the team can plan the technical review and handover documents.',items:['Project name, address and site contact','Equipment model and planned delivery date','Site conditions and required technical documents']},
   {id:'maintenance',title:'Service and spare parts',intro:'Request maintenance support or matching parts.',body:'For a repair or parts enquiry, send the equipment model, serial number and a description of the issue. Our engineers use these details to check the relevant technical documents and identify compatible parts.',items:['Equipment model and nameplate photo','Site location and operating conditions','Part name, specifications or fault log']}
 ];
@@ -138,7 +138,43 @@ const topics = [
   {id:'training',date:'2020-03-10',tag:'Company',title:'Liuhe hosts training on smart construction hoists',body:'On 5 March 2020, Jinhua Liuhe Machinery Co., Ltd. held a hands-on training session on automatic levelling, operating status displays and fault diagnosis.',more:'Participants practised setting up automatic levelling and identifying faults on the status display. The session also covered how smart cards identify hoist operators.',to:'support',action:'Explore support services'}
 ];
 const companyInfo = [
-  {id:'company',title:'Jinhua Liuhe Machinery Co., Ltd.',body:'Founded in 2013 in Lanxi, Zhejiang, China, Liuhe Machinery designs and manufactures SC construction hoists and SSDB material hoists. The company also supplies freight lifts, variable frequency drives and spare parts.',more:'Liuhe supports equipment selection, installation and maintenance for mid- and high-rise buildings, bridges, chimneys and multi-level warehouses.',to:'manufacturing',action:'See how we manufacture hoists'},
+  {id:'company',title:'Jinhua Liuhe Machinery Co., Ltd.',body:'Founded in 2013 in Lanxi, Zhejiang, China, Liuhe Machinery designs and manufactures construction hoists and industrial elevators. We also supply material hoists, freight lifts, variable frequency drives and spare parts.',more:'Construction hoists carry crews and materials while a structure is being built. Once the facility is in service, permanently installed industrial elevators give inspection and maintenance teams access to work platforms.',to:'manufacturing',action:'See how we manufacture hoists'},
   {id:'manufacturing',title:'Manufacturing',body:'Liuhe uses laser cutting, CNC bending and robotic welding to manufacture mast sections, mast ties and hoist cars. After welding, technicians machine all the mounting points on the drive frame in a single setup to keep them aligned.',more:'The production team assembles the drive frames and hoist cars separately. The symmetrical car doors allow the team to adapt the loading and unloading directions to the site layout.',to:'qualification',action:'View product documentation'},
   {id:'qualification',title:'Certificates and product documents',body:'Historical company records list a special equipment manufacturing licence, construction contractor qualifications, a work safety licence and product type test reports.',more:'For supplier prequalification or procurement, tell Liuhe the project location, model and documents you need. Ask for current certificates and technical records for that model.',to:'contact',action:'Contact Liuhe'}
+];
+
+// Permanent access applications, with no assumptions about travel or rated load.
+const facilities = [
+  {
+    id:'chimney', label:'Chimneys', en:'Chimneys', title:'Access to emissions monitoring platforms',
+    from:'Chimney base', to:'Monitoring platform',
+    description:'An industrial elevator carries technicians and instruments from the base of a chimney to the sampling platform. They can take flue gas samples, calibrate sensors and service monitoring equipment at height.',
+    needs:'Internal clearances, platform elevations and sampling point locations',
+    prompt:'Monitoring platform location, number of technicians and instruments carried',
+    keywords:'chimney elevator chimney lift smokestack stack emissions monitoring flue gas sampling 烟囱'
+  },
+  {
+    id:'bridge', label:'Bridge pylons', en:'Bridge pylons', title:'Inspection inside bridge pylons',
+    from:'Bridge deck', to:'Maintenance platform inside the pylon',
+    description:'Once a bridge opens to traffic, maintenance teams inspect cable anchorages and monitoring equipment inside its pylons. A permanent elevator takes the team and their tools from the deck to the inspection platforms.',
+    needs:'Clear space inside the pylon, platform locations and door orientation at each landing',
+    prompt:'Internal clearances, inspection platform elevations and number of passengers',
+    keywords:'bridge elevator bridge lift pylon tower cable stayed bridge maintenance inspection 桥塔'
+  },
+  {
+    id:'wind', label:'Wind turbine towers', en:'Wind turbine towers', title:'Wind turbine service lifts',
+    from:'Tower base', to:'Upper platform',
+    description:'Technicians travel from the tower base to a work platform near the nacelle for routine maintenance. A service lift inside the tower carries the crew and their tools.',
+    needs:'Tower layout, platform openings and access from the upper platform to the nacelle',
+    prompt:'Tower layout, upper platform location and tools carried',
+    keywords:'wind farm turbine elevator tower lift service lift nacelle maintenance 风电塔筒 风机'
+  },
+  {
+    id:'power', label:'Power plants', en:'Power plants', title:'Access to plant equipment levels',
+    from:'Ground level', to:'Equipment service levels',
+    description:'In a boiler house, valves and instruments often sit on platforms at several elevations. Industrial elevators connect these levels so teams can carry out routine inspections and maintenance during shutdowns.',
+    needs:'Equipment layout, frequency of inspections, crew size and tools carried',
+    prompt:'Equipment elevations, required stops, crew size and frequency of inspections',
+    keywords:'power station power plant elevator boiler house lift generating station maintenance 电厂'
+  }
 ];

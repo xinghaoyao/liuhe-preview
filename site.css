@@ -718,3 +718,116 @@ html:lang(en) .measure strong{white-space:nowrap}
  .contact h3{margin-bottom:0}
  .contact .phone{font-size:16px}
 }
+
+/* Industrial elevators, home page and catalogue */
+.facility-icon{display:block;width:46px;height:46px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.segment-menu{display:grid;grid-template-columns:repeat(2,1fr);left:50%;translate:-50% 0;width:565px;padding:28px 32px 24px;gap:28px}
+.segment-menu h3{font-size:14px;letter-spacing:.04em;font-weight:600;padding:0 0 13px;border-bottom:1px solid var(--line);color:var(--blue);margin-bottom:3px}
+.segment-menu a:last-child{padding:12px 0;color:inherit;border:0;margin-top:0;font-weight:400}
+.segment-menu a:last-child:hover{color:var(--blue)}
+.segment-menu a,.dropdown a,.nav>a{transition:color .2s}
+.dropdown a .ico{transition:translate .2s}
+.dropdown a:hover .ico{translate:4px 0}
+.permanent-link{display:flex;align-items:center;background:#f0f6fb;padding:18px 20px;gap:15px;margin:18px 0 24px;border-left:3px solid var(--blue)}
+.permanent-link .facility-icon{color:#0b4077}
+.permanent-link span{display:grid;gap:2px}
+.permanent-link strong{font-weight:600;font-size:18px}
+.permanent-link small{font-size:14px;color:var(--muted)}
+.permanent-link .ico{margin-left:auto}
+.permanent-link:hover{color:var(--blue);background:#e4f1fb}
+.ind-gateway{display:grid;grid-template-columns:43% minmax(0,1fr);gap:8%;align-items:center}
+.gateway-copy{padding:10px 0}
+.gateway-copy h2{font-size:clamp(35px,3.3vw,58px)}
+.gateway-copy p{font-size:clamp(16px,1.19vw,20px);line-height:1.95;color:#3e536c;margin:19px 0 27px;max-width:29em}
+.gateway-list{display:grid;grid-template-columns:1fr 1fr;column-gap:7%;margin-bottom:22px}
+.gateway-list a{display:flex;align-items:center;gap:15px;min-width:0;border-top:1px solid var(--line);padding:15px 0;font-size:clamp(16px,1.2vw,20px);font-weight:550}
+.gateway-list a:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.gateway-list a .ico{margin-left:auto;width:17px;transition:translate .2s}
+.gateway-list a .facility-icon{width:39px;height:39px;color:#0a396d}
+.gateway-list a:hover,.gateway-list a:hover .facility-icon{color:var(--blue)}
+.gateway-list a:hover .ico{translate:3px -3px}
+.gateway-image{display:block;position:relative;isolation:isolate;overflow:hidden;align-self:stretch;min-height:clamp(360px,31vw,550px)}
+.gateway-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:96% 50%;transition:transform .7s ease}
+.gateway-image:hover img{transform:scale(1.035)}
+.gateway-image:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(0deg,rgba(0,21,57,.57),transparent)}
+.image-note{display:block;color:white;position:absolute;right:24px;bottom:18px;font-size:13px;letter-spacing:.04em;text-shadow:0 2px 6px #001b38;z-index:1}
+.products{padding-top:clamp(60px,5.5vw,96px);padding-bottom:0}
+.industry-body>.text-link{margin-top:20px}
+.segment-menu a{gap:7px;line-height:1.4}
+.segment-menu h3{letter-spacing:0}
+html:lang(en) .hero h1.dual-range{font-size:clamp(33px,4.08vw,75px);letter-spacing:-.04em;line-height:1.1}
+html:lang(en) .hero:has(.dual-range) .btn{gap:14px;white-space:nowrap}
+html:lang(en) .gateway-copy p{line-height:1.65}
+html:lang(en) .gateway-list a{font-size:clamp(16px,1.1vw,19px);gap:10px;line-height:1.3}
+#slide-note{font-size:13px;opacity:.95;margin-left:auto;margin-right:24px}
+.permanent-link .ico{flex-shrink:0}
+.permanent-link small{line-height:1.45}
+.footer-catalog{white-space:nowrap}
+@media(min-width:1001px){
+ .nav{gap:clamp(13px,1.5vw,27px)}
+ .top-inner{gap:14px}
+}
+@media(min-width:1001px) and (max-width:1210px){
+ .top-inner{width:95%;gap:10px}
+ .nav{gap:13px}
+ .nav>a,.nav-unit button{font-size:14px;gap:3px}
+ .actions{gap:6px}
+ .actions .btn{font-size:14px;gap:6px;padding-inline:12px}
+ .hero:has(.dual-range) .btn{padding-inline:18px}
+ .footer-body{gap:24px}
+}
+@media(min-width:1001px) and (max-width:1100px){
+ .nav>a[data-section=home]{display:none}
+ .nav{gap:16px}
+}
+@media(min-width:701px) and (max-width:1000px){
+ .ind-gateway{grid-template-columns:52% minmax(0,1fr);gap:5%}
+ .gateway-list{column-gap:4%}
+ .gateway-list a .facility-icon{width:29px;height:29px}
+ html:lang(en) .gateway-list a{font-size:15px;gap:6px}
+ html:lang(en) .hero h1.dual-range{font-size:4.28vw}
+ html:lang(en) .hero:has(.dual-range) .btn{gap:6px;padding-inline:10px}
+ .footer-body{flex-wrap:wrap;gap:12px 18px}
+ .footer-body>span,html:lang(en) .footer-body>span{order:4;width:100%;max-width:100%}
+}
+@media(max-width:1000px){
+ .nav .segment-menu{translate:none;width:100%;gap:24px;padding:10px 1% 20px}
+ html:lang(en) .nav .dropdown,.nav .dropdown{min-width:0}
+ .segment-menu .ico{width:15px}
+ .segment-menu a{font-size:15px}
+ .gateway-image img{object-position:88% 50%}
+}
+@media(max-width:700px){
+ html:lang(en) .hero h1.dual-range{font-size:clamp(28px,8.68vw,52px);letter-spacing:-.04em}
+ .hero:has(.dual-range) .hero-actions{gap:9px}
+ .hero:has(.dual-range) .hero-actions .btn,html:lang(en) .hero:has(.dual-range) .btn{min-width:0;gap:8px;padding-inline:12px}
+ .ind-gateway{display:flex;flex-direction:column;gap:24px;padding-block:40px}
+ .gateway-copy{padding:0;width:100%}
+ .gateway-copy h2{font-size:31px}
+ .gateway-copy p{margin:13px 0 19px;font-size:16px;max-width:100%}
+ .gateway-list{margin-bottom:14px;column-gap:5%}
+ .gateway-list a{padding-block:12px;gap:6px}
+ html:lang(en) .gateway-list a{font-size:15px;gap:6px}
+ .gateway-list a .facility-icon{width:29px;height:29px}
+ .gateway-list a .ico{width:14px}
+ .gateway-image{min-height:0;aspect-ratio:1.55}
+ .gateway-image img{object-position:95% 43%}
+ .gateway-image .image-note{right:14px;bottom:10px;font-size:12px}
+ .footer-catalog{width:auto}
+ .permanent-link{padding:15px 12px;gap:10px}
+ .permanent-link .facility-icon{width:36px;height:36px}
+ #slide-note{margin-right:10px;font-size:11px}
+}
+@media(max-width:480px){
+ .nav .segment-menu{gap:16px}
+ .segment-menu h3{font-size:13px;line-height:1.45}
+ .nav .segment-menu a{font-size:14px;gap:3px}
+ .segment-menu .ico{width:12px}
+ .hero .kicker{letter-spacing:.045em}
+ #slide-note{position:absolute;bottom:105%;right:0;margin-right:0}
+}
+@media(max-width:379px){
+ .hero:has(.dual-range) .hero-actions .btn,html:lang(en) .hero:has(.dual-range) .btn{font-size:13px;padding-inline:9px;gap:4px}
+ html:lang(en) .gateway-list a{font-size:14px}
+ .gateway-list a .facility-icon{width:25px;height:25px}
+}
