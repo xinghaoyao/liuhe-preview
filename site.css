@@ -137,6 +137,7 @@ h2{font-size:clamp(32px,2.9vw,51px);line-height:1.25;font-weight:650;letter-spac
 .factory{width:100%;aspect-ratio:2.8;object-fit:cover;margin:0 auto 50px}
 .intro,.news{display:grid;grid-template-columns:34% 1fr;gap:6%}
 .intro p{font-size:clamp(17px,1.35vw,22px);line-height:1.95;color:#f1f6ff}
+.intro .markets{margin-top:1em;padding-left:1em;border-left:3px solid #48b4fc}
 .about-links{display:flex;gap:36px;flex-wrap:wrap;margin-top:22px}
 .about-links a{color:white}
 .about-links a:hover{color:#91d4ff}
