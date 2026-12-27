@@ -1,7 +1,10 @@
-# Only the static preview and its assets belong in this repository.
+# Publish only the static site, its assets and hosting configuration.
 /*
 !/.gitignore
 !/.nojekyll
+!/CNAME
+!/robots.txt
+!/sitemap.xml
 !/index.html
 !/site.css
 !/site.js
