@@ -10,6 +10,7 @@ const industrialName=t('Industrial elevators','工业电梯');
 const $ = (selector, root=document) => root.querySelector(selector);
 const all = (selector, root=document) => Array.from(root.querySelectorAll(selector));
 const productUrls = JSON.parse($('#product-urls').textContent);
+const articles = JSON.parse($('#guide-index').textContent);
 const icon = (name='arr',className='ico') => '<svg class="'+className+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const twoDigits = n => String(n).padStart(2,'0');
 const escapeText = text => String(text).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -65,7 +66,7 @@ function buildNavigation(){
   const watch = ()=>{
     const y = $('#topbar').offsetHeight + Math.min(170,innerHeight*.24);
     const id = page==='industrial'?'industrial-intro':scrollY>0 && scrollY+innerHeight >= document.documentElement.scrollHeight - 2 ? 'contact' :
-      sections.filter(s=>s.getBoundingClientRect().top<=y).at(-1)?.id || (page==='home'?'home':'products');
+      sections.filter(s=>s.getBoundingClientRect().top<=y).at(-1)?.id || (page==='home'?'home':page==='guide'?'news':'products');
     if(id===last)return;
     last=id;
     navItems.forEach(a=>{
@@ -193,6 +194,7 @@ function buildSections(){
 function hrefFor(path){
   const [kind,id]=path.split('/');
   if(kind==='model')return Object.hasOwn(productUrls,id)?productUrls[id]:catalog;
+  if(kind==='guide')return home+'guides/'+(id?id+'/':'');
   if(kind==='catalog')return catalog+(id?'#catalog/'+id:'');
   if(kind==='industrial')return industrial+(facilityFor(id)?'#'+id:'');
   if(['home','products','solutions','about','support','news'].includes(path)&&page!=='home')return home+'#'+path;
@@ -361,6 +363,7 @@ function searchTerms(m){
 }
 
 const searchIndex = [
+  ...articles,
   ['industrial',industrialName,t('Permanent access for inspection and maintenance','工业设施的长期检修通道'),
    'industrial elevators industrial lifts permanent elevators maintenance elevators service lift 工业电梯 工业升降机 工业梯 工业用电梯 固定式电梯 永久性电梯 检修电梯 永久安装型工业电梯 设施运维 巡检电梯'],
   ...facilities.map(f=>['industrial/'+f.id,f.title,industrialName+' · '+f.label,
@@ -386,7 +389,7 @@ function bindSearch(){
     lastQuery=input.value;
     const q=normalize(lastQuery);
     if(!q){
-      const suggestions=[industrialName,'SC200/200Z','SC100/100Z','SC120/120Z','SSDB',t('Spare parts','配件'),t('Maintenance','维保')];
+      const suggestions=[industrialName,'SC200/200Z','SC100/100Z','SC120/120Z','SSDB',t('Spare parts','配件'),t('Maintenance','维保'),t('AI manufacturing','AI 质检'),'WhatsApp'];
       list.innerHTML='<p>'+t('Popular searches','热门搜索')+'</p><div class="suggestions">'+
         suggestions.map(word=>'<a href="#search">'+word+'</a>').join('')+'</div>';
       all('.suggestions a',list).forEach(a=>a.onclick=e=>{e.preventDefault();input.value=a.textContent;update();input.focus()});

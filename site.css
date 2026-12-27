@@ -841,3 +841,20 @@ html:lang(en) .gateway-list a{font-size:clamp(16px,1.1vw,19px);gap:10px;line-hei
  html:lang(en) .gateway-list a{font-size:14px}
  .gateway-list a .facility-icon{width:25px;height:25px}
 }
+
+/* Technical guides and the news archive */
+.news>div:first-child .text-link{margin-top:13px}
+.guide-highlights a{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:24px;padding:23px 0;border-top:1px solid var(--line)}
+.guide-highlights a>span{color:var(--blue);font-size:14px;font-weight:550;line-height:1.4}
+.guide-highlights h3{font-size:clamp(17px,1.34vw,21px);font-weight:550;line-height:1.4}
+.guide-highlights a:hover{color:var(--blue)}
+.item-guide{margin-top:14px}
+#insight-nav{right:0;left:auto;min-width:240px}
+@media(min-width:1001px) and (max-width:1210px){.nav{gap:11px}}
+@media(max-width:1000px){.guide-highlights a{grid-template-columns:96px 1fr auto;gap:10px}#insight-nav{min-width:0}}
+@media(max-width:700px){
+ .guide-highlights a{grid-template-columns:1fr auto;gap:5px 15px;padding:19px 0}
+ .guide-highlights a>span{font-size:13px}
+ .guide-highlights h3{font-size:16px}
+ .guide-highlights a>.ico{grid-column:2;grid-row:1/3}
+}

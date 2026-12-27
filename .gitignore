@@ -8,6 +8,13 @@
 !/index.html
 !/site.css
 !/site.js
+!/guides.css
+!/guides.js
+!/guides/
+/guides/**
+!/guides/*/
+!/guides/index.html
+!/guides/*/index.html
 !/content.js
 !/content.en.js
 !/industrial.js
@@ -18,6 +25,11 @@
 !/zh/
 /zh/*
 !/zh/index.html
+!/zh/guides/
+/zh/guides/**
+!/zh/guides/*/
+!/zh/guides/index.html
+!/zh/guides/*/index.html
 !/zh/industrial-elevators/
 /zh/industrial-elevators/*
 !/zh/industrial-elevators/index.html
