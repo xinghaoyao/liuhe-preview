@@ -220,7 +220,8 @@ const row=(link,title,extra='')=>'<a class="result" href="'+hrefFor(link)+'">'+
 const consult=subject=>'<div class="consult"><h3>'+t('Contact Liuhe Machinery','联系六和机械')+'</h3><p>'+
   t('Tell us the project location, your requirements and the equipment model.','请提供项目地点、使用需求及设备信息。')+'</p>'+
   '<a href="tel:+8657988655518">'+t('+86 579 8865 5518','0579-88655518')+'</a>'+
-  '<a href="mailto:fengzejun@liuhesjj.com?subject='+encodeURIComponent(t('Project enquiry – ','项目咨询｜')+subject)+'">'+t('Email us','邮件咨询')+icon('out')+'</a></div>';
+  '<a href="mailto:fengzejun@liuhesjj.com?subject='+encodeURIComponent(t('Project enquiry – ','项目咨询｜')+subject)+'">'+t('Email us','邮件咨询')+icon('out')+'</a>'+
+  '<a href="'+$('#contact .chat-sales').href+'" target="_blank" rel="noopener noreferrer">WhatsApp'+icon('out')+'</a></div>';
 
 function photoGallery(photos){
   const [key,caption]=photos[0];
@@ -375,7 +376,7 @@ const searchIndex = [
   ...companyInfo.map(a=>[a.id,a.title,t('About Liuhe','关于六和'),a.body+' '+a.more]),
   ...topics.map(n=>['news/'+n.id,n.title,n.tag+' · '+n.date,n.body]),
   ['contact',t('Contact us','联系我们'),t('+86 579 8865 5518','0579-88655518'),
-    t('Lanxi Zhejiang China sales support phone address email quote','浙江兰溪 联系方式 地址 电话 手机 邮箱 冯经理 业务咨询 报价')+' fengzejun@liuhesjj.com']
+    t('Lanxi Zhejiang China sales support phone address email quote','浙江兰溪 联系方式 地址 电话 手机 邮箱 冯经理 业务咨询 报价')+' fengzejun@liuhesjj.com WhatsApp '+$('#contact .chat-sales').textContent+' @LiuheHoist']
 ];
 let lastQuery='';
 function bindSearch(){

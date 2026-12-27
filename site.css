@@ -158,6 +158,15 @@ h2{font-size:clamp(32px,2.9vw,51px);line-height:1.25;font-weight:650;letter-spac
 .contact .phone+p{margin-top:9px}
 .contact .text-link{margin-top:12px;font-size:16px;gap:12px}
 .contact .ico{width:17px}
+.chat-sales{display:flex;align-items:center;width:fit-content;max-width:100%;gap:9px;min-height:44px;color:var(--brand);font-size:16px;font-weight:550;line-height:1.5}
+.chat-sales bdi{white-space:nowrap}
+.chat-sales .ico{width:19px;height:19px}
+.chat-sales .ico:last-child{width:15px;height:15px}
+.chat-sales:hover,.chat-sales:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:.25em}
+.inquiry-intro .chat-sales{color:#fff}
+.quote-actions .chat-sales{border:1px solid #97afca;padding:10px 14px;min-height:54px}
+.quote-actions .chat-sales:hover{border-color:var(--blue);background:var(--paper);text-decoration:none}
+@media(max-width:1050px){.chat-sales{font-size:14px;gap:6px}.quote-actions .chat-sales{padding:9px 11px;min-height:46px}}
 footer{background:#061f43;color:white}
 .footer-body{display:flex;align-items:center;gap:52px;padding:36px 0}
 footer .brand{color:white;transform:scale(.88);transform-origin:left}
