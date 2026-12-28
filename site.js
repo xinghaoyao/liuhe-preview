@@ -67,7 +67,7 @@ function buildNavigation(){
   const watch = ()=>{
     const y = $('#topbar').offsetHeight + Math.min(170,innerHeight*.24);
     const id = page==='industrial'?'industrial-intro':scrollY>0 && scrollY+innerHeight >= document.documentElement.scrollHeight - 2 ? 'contact' :
-      sections.filter(s=>s.getBoundingClientRect().top<=y).at(-1)?.id || (page==='home'?'home':page==='guide'?'news':'products');
+      sections.filter(s=>s.getBoundingClientRect().top<=y).at(-1)?.id || (page==='home'?'home':(page==='guide'||page==='manufacturing')?'news':'products');
     if(id===last)return;
     last=id;
     navItems.forEach(a=>{
@@ -297,6 +297,7 @@ const openEnquiryEmail=initEnquiry();
 function hrefFor(path){
   const [kind,id]=path.split('/');
   if(kind==='model')return Object.hasOwn(productUrls,id)?productUrls[id]:catalog;
+  if(kind==='manufacturing')return home+'manufacturing/';
   if(kind==='guide')return home+'guides/'+(id?id+'/':'');
   if(kind==='catalog')return catalog+(id?'#catalog/'+id:'');
   if(kind==='industrial')return industrial+(facilityFor(id)?'#'+id:'');
@@ -328,14 +329,6 @@ const consult=subject=>'<div class="consult"><h3>'+t('Contact Liuhe Machinery','
   '<a href="mailto:'+salesMail+'?subject='+encodeURIComponent(t('Project enquiry – ','项目咨询｜')+subject)+'">'+t('Email us','邮件咨询')+icon('out')+'</a>'+
   '<a href="'+$('#contact .chat-sales').href+'" target="_blank" rel="noopener noreferrer">WhatsApp'+icon('out')+'</a></div>';
 
-function photoGallery(photos){
-  const [key,caption]=photos[0];
-  return '<figure class="gallery"><button type="button" class="main-photo" aria-label="'+t('View full-size photo','查看完整大图')+'">'+
-    '<img src="'+productAsset(key)+'" alt="'+escapeText(caption)+'"><span>'+icon('search')+t('Enlarge','查看大图')+'</span></button>'+
-    '<figcaption aria-live="polite">'+caption+'</figcaption>'+
-    '<div class="miniatures" aria-label="'+t('Choose photo','选择图片')+'"'+(photos.length===1?' hidden':'')+'>'+
-    photos.map(([key,caption],i)=>'<button class="preview-pick" type="button" data-photo="'+key+'" aria-pressed="'+(i===0)+'" aria-label="'+escapeText(caption)+'"><img loading="lazy" src="'+productAsset(key)+'" alt=""></button>').join('')+'</div></figure>';
-}
 // Each gallery keeps its own selection. The full-screen viewer belongs to
 // the gallery whose main photo was clicked most recently.
 function bindGallery(gallery){
@@ -447,8 +440,7 @@ function serviceView(s){
     s.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+consult(s.title)+button('contact',t('All contact details','全部联系方式'));
 }
 function articleView(a){
-  const factory=a.id==='manufacturing'?photoGallery(factoryPhotos):'';
-  return heading(a.title,a.date?a.tag+' · '+a.date:t('About Liuhe','关于六和'))+factory+'<p>'+a.body+'</p><p>'+a.more+'</p>'+button(a.to,a.action);
+  return heading(a.title,a.date?a.tag+' · '+a.date:t('About Liuhe','关于六和'))+'<p>'+a.body+'</p><p>'+a.more+'</p>'+button(a.to,a.action);
 }
 
 function searchTerms(m){
@@ -479,7 +471,7 @@ const searchIndex = [
   ...categories.map(f=>['catalog/'+f.id,f.title,f.range,t('Products','产品中心')]),
   ...scenarios.map(s=>['solution/'+s.id,s.label,t('Applications','行业解决方案'),s.summary]),
   ...services.map(s=>['service/'+s.id,s.title,t('Service &amp; support','服务支持'),s.intro+' '+s.body]),
-  ...companyInfo.map(a=>[a.id,a.title,t('About Liuhe','关于六和'),a.body+' '+a.more]),
+  ...companyInfo.map(a=>[a.id,a.title,t('About Liuhe','关于六和'),a.body+' '+a.more+(a.id==='manufacturing'?' factory manufacturer workshop machining welding production Lanxi China 工厂 厂家 车间 产线 兰溪':'')]),
   ...topics.map(n=>['news/'+n.id,n.title,n.tag+' · '+n.date,n.body]),
   ['contact',t('Contact us','联系我们'),t('+86 579 8865 5518','0579-88655518'),
     t('Lanxi Zhejiang China sales support phone address email quote','浙江兰溪 联系方式 地址 电话 手机 邮箱 冯经理 业务咨询 报价')+' '+salesMail+' WhatsApp '+$('#contact .chat-sales').textContent+' @LiuheHoist']
@@ -531,7 +523,7 @@ function viewFor(path){
     const [source,view]=detail[key],item=source.find(s=>s.id===id);
     if(item)return view(item);
   }
-  const company=companyInfo.find(a=>a.id===path);
+  const company=companyInfo.find(a=>a.id===path&&path!=='manufacturing');
   if(company)return articleView(company);
   return null;
 }
@@ -547,7 +539,7 @@ function renderView(restoring=false){
   if(viewer.open)viewer.close();
   const path=getPath();
   // Preserve bookmarks from the original, single-page catalogue.
-  if(path.startsWith('model/') || (catalogRoute(path)&&page!=='catalog')){
+  if(path==='manufacturing'||path.startsWith('model/') || (catalogRoute(path)&&page!=='catalog')){
     location.replace(hrefFor(path));
     return;
   }
