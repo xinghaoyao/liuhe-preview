@@ -43,6 +43,33 @@
 .demo dd{font-size:clamp(30px,3vw,54px);letter-spacing:-.045em;margin:0;line-height:1.23;font-weight:550}
 .demo strong{display:block;line-height:1.5}
 .demo small{display:block;font-size:14px;color:#cce2f6;margin-top:9px}
+.sample-figure{--test:repeating-linear-gradient(135deg,#1477a5 0 3px,#b2eaff 3px 5px);margin:24px 0;padding:clamp(18px,2vw,32px);background:var(--paper);color:var(--navy);font-variant-numeric:tabular-nums;break-inside:avoid}
+.sample-figure figcaption,.sample-case h3{font-weight:600;line-height:1.45;font-size:17px}
+.sample-key,.sample-key span,.sample-count{display:flex;align-items:center;gap:8px}
+.sample-key{flex-wrap:wrap;gap:6px 21px;margin:9px 0 20px;font-size:14px}
+.sample-key span::before{content:"";width:14px;height:14px;background:var(--navy)}
+.sample-key span+span::before,.part-strips .views-40{background:var(--test)}
+.sample-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px);padding-top:20px;border-top:1px solid #c3d1e0}
+.part-strips{display:grid;grid-template-columns:repeat(25,1fr);gap:clamp(2px,.23vw,4px);height:65px;margin:14px 0 10px}
+.part-strips span{background:var(--navy)}
+.part-strips .views-8::before{display:block;content:"";height:20%;background:var(--test)}
+.sample-count{font-size:15px;font-weight:550;line-height:1.28;gap:12px}
+.sample-count strong{font-size:40px;font-weight:600}
+.sample-case p{font-size:15px;line-height:1.55;color:#314d6b;margin:6px 0 0}
+.trial-questions{margin-top:24px;border-block:1px solid var(--line);font-size:17px;line-height:1.6}
+.trial-questions summary{cursor:pointer;color:var(--navy);font-weight:570;padding:17px 0}
+.trial-questions summary:hover{color:var(--blue)}
+.trial-questions ol{padding-left:24px;margin:0 0 20px}
+.trial-questions li+li{margin-top:9px}
+.trial-questions li::marker{color:var(--blue);font-weight:600}
+@media(max-width:645px){
+ .sample-cases{grid-template-columns:1fr}
+ .sample-case+.sample-case{border-top:1px solid #c3d1e0;padding-top:20px}
+ .sample-key{font-size:13px;gap:4px 14px}
+ .part-strips{height:50px}
+ .trial-questions{font-size:16px}
+}
+@media print{.sample-figure{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .template ol{padding-left:25px;line-height:1.62;margin-block:24px}
 .template li{padding:5px 0 5px 4px}
 .template li::marker{color:#87d1ff;font-size:15px}
