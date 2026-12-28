@@ -83,12 +83,14 @@
     return lines.join('\r\n');
   }
   form.addEventListener('input',clearFeedback);
+  function enquire(){
+    if(!form.reportValidity())return;
+    const subject=t('Industrial elevator enquiry','工业电梯咨询')+(selector.value?' | '+facilityFor(selector.value).label:'');
+    openEnquiryEmail(subject,draft());
+  }
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const subject=t('Industrial elevator enquiry','工业电梯咨询')+(selector.value?' | '+facilityFor(selector.value).label:'');
-    const target=$('.inquiry-intro a[href^="mailto:"]').getAttribute('href');
-    notice.textContent=t('Review and send the draft in your email app. If it does not open, use “Copy enquiry”.','请在邮箱中核对并发送。没有打开邮箱时，可选择「复制需求」。');
-    location.href=target+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft());
+    enquire();
   });
   $('#copy-request').addEventListener('click',async()=>{
     if(!form.reportValidity())return;
@@ -110,7 +112,7 @@
   extra.placeholder=neutralPrompt;
   updateLanguageLink(location.hash);
   form.hidden=false;
-  window.industrialUI={sync};
+  window.industrialUI={sync,enquire};
   const path=location.hash.slice(1);
   sync(path);
   // Restore the intended landing point after hiding inactive panels.

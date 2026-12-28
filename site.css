@@ -858,3 +858,56 @@ html:lang(en) .gateway-list a{font-size:clamp(16px,1.1vw,19px);gap:10px;line-hei
  .guide-highlights h3{font-size:16px}
  .guide-highlights a>.ico{grid-column:2;grid-row:1/3}
 }
+
+/* Enquiries remain usable even without a desktop email application. */
+#enquiry{width:min(620px,calc(100% - 24px));max-width:none;max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;color:var(--ink);box-shadow:0 20px 90px #00163545;overscroll-behavior:contain}
+#enquiry::backdrop{background:#031c3bc2}
+.mail-heading,.mail-address,.mail-help{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mail-heading{position:sticky;top:0;z-index:1;background:var(--navy);color:white;padding:12px 19px 12px 30px}
+.mail-heading h2{font-size:23px;line-height:1.25;font-weight:600;letter-spacing:0}
+.mail-heading button:hover{color:#aad9ff}
+.mail-content{padding:0 30px 23px}
+.mail-content label{display:block;font-size:14px;font-weight:600;margin:13px 0 5px;color:var(--muted)}
+.mail-address{border-bottom:1px solid var(--line);padding:16px 0}
+.mail-address label{margin:0 0 2px}
+.mail-address>div{min-width:0;flex:1}
+#mail-to{display:block;width:100%;font:600 20px/1.45 var(--type);color:var(--navy);cursor:text}
+.mail-content button{font-size:14px;font-weight:600;color:var(--brand);display:inline-flex;align-items:center;gap:7px;min-height:42px;flex:none}
+.mail-content button:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.mail-content .ico{width:19px;height:19px}
+#mail-message,#mail-subject{width:100%;display:block;padding:10px 12px;background:#f7fafd;border:1px solid #becfdf;border-radius:0;color:var(--ink);font:16px/1.45 var(--type)}
+#mail-message{resize:vertical;min-height:92px;height:clamp(112px,21vh,198px)}
+#mail-message:focus,#mail-subject:focus{outline:2px solid var(--blue);outline-offset:0}
+#enquiry-note,#mail-status{font-size:14px;line-height:1.45;color:var(--muted)}
+#enquiry-note{margin:16px 0 10px}
+.mail-actions{display:grid;grid-template-columns:1.35fr .85fr 1fr;gap:8px}
+.mail-actions a{min-height:47px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 5px;font-size:15px;font-weight:550;line-height:1.25}
+.mail-actions a:not(.btn){color:var(--navy);border:1px solid #b3c8dd}
+.mail-actions a:not(.btn):hover{background:var(--paper);border-color:var(--blue)}
+.mail-help{justify-content:flex-start;margin-top:14px;gap:18px}
+#mail-status{border-left:1px solid var(--line);padding-left:18px}
+@media(max-width:560px){
+ #enquiry{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .mail-heading{padding:6px 7px 6px 16px;gap:2px}
+ .mail-heading h2{font-size:19px}
+ .mail-content{padding:0 16px 15px}
+ .mail-address{padding:11px 0;flex-wrap:wrap;gap:1px 8px}
+ .mail-address>div{min-width:184px}
+ #mail-to{font-size:17px}
+ .mail-content label{font-size:13px;margin-top:9px}
+ .mail-address label{margin:0}
+ .mail-content button{font-size:14px;min-height:36px}
+ #mail-subject,#mail-message{padding:8px 9px}
+ .mail-actions{grid-template-columns:1fr 1fr;gap:6px}
+ .mail-actions a{min-height:44px;font-size:14px}
+ .mail-actions .btn{grid-column:1/-1}
+ #enquiry-note{margin:12px 0 9px}
+ .mail-help{display:block;margin-top:6px}
+ #enquiry-note,#mail-status{font-size:13px}
+ #mail-status{padding:0;border:0}
+}
+@media(max-height:630px) and (min-width:561px){
+ .mail-content{padding-bottom:12px}
+ .mail-heading,.mail-address{padding-block:6px}
+ .mail-content>label,.mail-help,#enquiry-note{margin-top:8px}
+}

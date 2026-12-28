@@ -191,6 +191,108 @@ function buildSections(){
   };
 }
 
+// Keep original mailto links for non-JS clients. A browser without a mail
+// handler still gets a visible, editable draft and a way to copy each field.
+function initEnquiry(){
+  const box=document.createElement('dialog');
+  box.id='enquiry';
+  box.setAttribute('aria-labelledby','enquiry-title');
+  box.setAttribute('aria-describedby','enquiry-note');
+  box.innerHTML=
+    '<div class="mail-heading"><h2 id="enquiry-title">'+t('Email Liuhe Machinery','邮件咨询六和机械')+'</h2>'+
+    '<button class="icon-button" type="button" autofocus aria-label="'+t('Close enquiry','关闭询价邮件')+'">'+icon('close')+'</button></div>'+
+    '<div class="mail-content">'+
+    '<div class="mail-address"><div><label for="mail-to">'+t('To','收件人')+'</label>'+
+      '<input id="mail-to" readonly></div><button type="button" data-copy="mail-to" aria-label="'+t('Copy email address','复制邮箱')+'">'+icon('copy')+t('Copy address','复制邮箱')+'</button></div>'+
+    '<label for="mail-subject">'+t('Subject','主题')+'</label><input id="mail-subject" maxlength="160" autocomplete="off">'+
+    '<label for="mail-message">'+t('Message','正文')+'</label><textarea id="mail-message" rows="6" autocomplete="off"></textarea>'+
+    '<p id="enquiry-note">'+t('Review your draft, then press Send in your email app or WhatsApp.','请核对草稿，在邮箱或 WhatsApp 中点击发送。')+'</p>'+
+    '<div class="mail-actions">'+
+      '<a class="btn" data-open="app">'+icon('mail')+t('Open email app','打开邮件应用')+'</a>'+
+      '<a data-open="gmail" target="_blank" rel="noopener noreferrer">Gmail'+icon('out')+'</a>'+
+      '<a data-open="chat" target="_blank" rel="noopener noreferrer">'+icon('chat')+'WhatsApp</a>'+
+    '</div><div class="mail-help"><button type="button" data-copy="mail-message">'+icon('copy')+t('Copy message','复制正文')+'</button>'+
+      '<p role="status" aria-live="polite" id="mail-status"></p></div></div>';
+  document.body.append(box);
+  const recipient=$('#mail-to',box),subject=$('#mail-subject',box),body=$('#mail-message',box);
+  const status=$('#mail-status',box),app=$('[data-open="app"]',box);
+  const web=$('[data-open="gmail"]',box),chat=$('[data-open="chat"]',box);
+  const fallback=t('No email app? Copy the address and message into your webmail.','没有打开邮箱？可复制收件地址和正文，粘贴到网页版邮箱。');
+  const chatBase=$('#contact .chat-sales').href.split('?')[0];
+  const defaults=[
+    t('Hello Liuhe Machinery,','六和机械，您好！'),'',
+    t('I would like to discuss the following project.','想咨询以下项目的选型及报价。'),'',
+    t('Equipment or model','设备或型号'),t('Project location','项目地点'),
+    t('Requirements','项目需求'),t('Company and contact details','公司及联系方式')
+  ].join('\n');
+  recipient.value=salesMail;
+  function links(){
+    const title=encodeURIComponent(subject.value);
+    const message=encodeURIComponent(body.value.replace(/\n/g,'\r\n'));
+    app.href='mailto:'+salesMail+'?subject='+title+'&body='+message;
+    web.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(salesMail)+'&su='+title+'&body='+message;
+    chat.href=chatBase+'?text='+encodeURIComponent([subject.value,body.value].filter(Boolean).join('\n\n'));
+  }
+  box.addEventListener('input',()=>{links();status.textContent=fallback});
+  $('.mail-heading button',box).onclick=()=>box.close();
+  box.addEventListener('click',event=>{
+    if(event.target!==box)return;
+    const r=box.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)box.close();
+  });
+  app.onclick=()=>{status.textContent=t('If no window opens, use Gmail or copy the address and message.','若未打开邮件应用，请选择 Gmail 或复制邮箱地址和正文。')};
+  all('[data-copy]',box).forEach(button=>button.addEventListener('click',async()=>{
+    const field=document.getElementById(button.dataset.copy);
+    if(!field.value){field.focus();status.textContent=t('Enter a message to copy.','请先填写正文。');return}
+    try{
+      await navigator.clipboard.writeText(field.value);
+      const label=button.lastChild;
+      const before=field===recipient?t('Copy address','复制邮箱'):t('Copy message','复制正文');
+      label.textContent=t('Copied','已复制');
+      clearTimeout(button.restoreLabel);
+      button.restoreLabel=setTimeout(()=>{label.textContent=before},1800);
+      status.textContent=field===recipient?t('Email address copied.','已复制邮箱地址。'):t('Message copied. Paste it into your email.','正文已复制，请粘贴到邮件中。');
+    }catch{
+      field.focus();field.select();field.setSelectionRange(0,field.value.length);
+      status.textContent=t('The text is selected. Use Copy on your device.','已选中文字，请使用设备上的复制功能。');
+    }
+  }));
+  // Preserve edits after an accidental dismissal, only for the same request
+  // and only while this page stays open. A changed project starts a new draft.
+  let previous;
+  function open(title,message){
+    const next=JSON.stringify([title,message]);
+    if(next!==previous){
+      subject.value=title||t('Project enquiry','项目咨询');
+      body.value=message||defaults;
+      previous=next;
+    }
+    links();
+    status.textContent=fallback;
+    if(typeof box.showModal!=='function'){
+      window.prompt(t('Copy the sales email address','请复制咨询邮箱地址'),salesMail);
+      location.href=app.href;
+      return;
+    }
+    if(!box.open)box.showModal();
+    box.scrollTop=0;
+  }
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="mailto:"]');
+    if(!link||link===app||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const url=new URL(link.href);
+    if(url.pathname!==salesMail)return;
+    event.preventDefault();
+    if(page==='industrial'&&link.closest('#contact')&&window.industrialUI){
+      window.industrialUI.enquire();
+      return;
+    }
+    const params=!url.search&&page==='product'?new URL($('.quote-actions a[href^="mailto:"]').href).searchParams:url.searchParams;
+    open(params.get('subject'),params.get('body'));
+  });
+  return open;
+}
+const openEnquiryEmail=initEnquiry();
 // Products have static, indexable pages. Only supporting content opens in the panel.
 function hrefFor(path){
   const [kind,id]=path.split('/');
