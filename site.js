@@ -206,18 +206,22 @@ function initEnquiry(){
       '<input id="mail-to" readonly></div><button type="button" data-copy="mail-to" aria-label="'+t('Copy email address','复制邮箱')+'">'+icon('copy')+t('Copy address','复制邮箱')+'</button></div>'+
     '<label for="mail-subject">'+t('Subject','主题')+'</label><input id="mail-subject" maxlength="160" autocomplete="off">'+
     '<label for="mail-message">'+t('Message','正文')+'</label><textarea id="mail-message" rows="6" autocomplete="off"></textarea>'+
-    '<p id="enquiry-note">'+t('Review your draft, then press Send in your email app or WhatsApp.','请核对草稿，在邮箱或 WhatsApp 中点击发送。')+'</p>'+
+    '<p id="enquiry-note">'+t('Choose an app or webmail below. Review the draft there and press Send.','核对草稿后，选择应用或网页版邮箱，在新窗口里点击发送。')+'</p>'+
     '<div class="mail-actions">'+
       '<a class="btn" data-open="app">'+icon('mail')+t('Open email app','打开邮件应用')+'</a>'+
-      '<a data-open="gmail" target="_blank" rel="noopener noreferrer">Gmail'+icon('out')+'</a>'+
       '<a data-open="chat" target="_blank" rel="noopener noreferrer">'+icon('chat')+'WhatsApp</a>'+
-    '</div><div class="mail-help"><button type="button" data-copy="mail-message">'+icon('copy')+t('Copy message','复制正文')+'</button>'+
+    '</div><nav class="mail-web" aria-label="'+t('Open in webmail','在网页版邮箱中打开')+'">'+
+      '<a data-open="outlook" target="_blank" rel="noopener noreferrer" title="'+t('Personal Outlook or Hotmail','Outlook 或 Hotmail 个人邮箱')+'">Outlook.com'+icon('out')+'</a>'+
+      '<a data-open="office" target="_blank" rel="noopener noreferrer" title="'+t('Outlook for work or school','Outlook 工作或学校邮箱')+'">Microsoft 365'+icon('out')+'</a>'+
+      '<a data-open="gmail" target="_blank" rel="noopener noreferrer">Gmail'+icon('out')+'</a>'+
+    '</nav><div class="mail-help"><button type="button" data-copy="mail-message">'+icon('copy')+t('Copy message','复制正文')+'</button>'+
       '<p role="status" aria-live="polite" id="mail-status"></p></div></div>';
   document.body.append(box);
   const recipient=$('#mail-to',box),subject=$('#mail-subject',box),body=$('#mail-message',box);
   const status=$('#mail-status',box),app=$('[data-open="app"]',box);
   const web=$('[data-open="gmail"]',box),chat=$('[data-open="chat"]',box);
-  const fallback=t('No email app? Copy the address and message into your webmail.','没有打开邮箱？可复制收件地址和正文，粘贴到网页版邮箱。');
+  const outlook=$('[data-open="outlook"]',box),office=$('[data-open="office"]',box);
+  const fallback=t('Outlook on the web? Use Outlook.com for personal email or Microsoft 365 for work.','使用 Outlook 网页版时，个人邮箱选 Outlook.com，企业邮箱选 Microsoft 365。');
   const chatBase=$('#contact .chat-sales').href.split('?')[0];
   const defaults=[
     t('Hello Liuhe Machinery,','六和机械，您好！'),'',
@@ -231,6 +235,9 @@ function initEnquiry(){
     const message=encodeURIComponent(body.value.replace(/\n/g,'\r\n'));
     app.href='mailto:'+salesMail+'?subject='+title+'&body='+message;
     web.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(salesMail)+'&su='+title+'&body='+message;
+    const compose='/mail/deeplink/compose?to='+encodeURIComponent(salesMail)+'&subject='+title+'&body='+message;
+    outlook.href='https://outlook.live.com'+compose;
+    office.href='https://outlook.office.com'+compose;
     chat.href=chatBase+'?text='+encodeURIComponent([subject.value,body.value].filter(Boolean).join('\n\n'));
   }
   box.addEventListener('input',()=>{links();status.textContent=fallback});
@@ -240,7 +247,10 @@ function initEnquiry(){
     const r=box.getBoundingClientRect();
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)box.close();
   });
-  app.onclick=()=>{status.textContent=t('If no window opens, use Gmail or copy the address and message.','若未打开邮件应用，请选择 Gmail 或复制邮箱地址和正文。')};
+  app.onclick=()=>{status.textContent=t('If no app opens, choose webmail above or copy the address and message.','若未打开应用，请选上方网页版邮箱，或复制收件地址和正文。')};
+  [outlook,office,web].forEach(link=>link.onclick=()=>{
+    status.textContent=t('If signing in clears your draft, return here and open webmail again.','如果登录后未显示草稿，请返回这里，再点一次网页版邮箱。');
+  });
   all('[data-copy]',box).forEach(button=>button.addEventListener('click',async()=>{
     const field=document.getElementById(button.dataset.copy);
     if(!field.value){field.focus();status.textContent=t('Enter a message to copy.','请先填写正文。');return}

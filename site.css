@@ -880,11 +880,15 @@ html:lang(en) .gateway-list a{font-size:clamp(16px,1.1vw,19px);gap:10px;line-hei
 #mail-message:focus,#mail-subject:focus{outline:2px solid var(--blue);outline-offset:0}
 #enquiry-note,#mail-status{font-size:14px;line-height:1.45;color:var(--muted)}
 #enquiry-note{margin:16px 0 10px}
-.mail-actions{display:grid;grid-template-columns:1.35fr .85fr 1fr;gap:8px}
+.mail-actions{display:grid;grid-template-columns:1.12fr 1fr;gap:8px}
 .mail-actions a{min-height:47px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 5px;font-size:15px;font-weight:550;line-height:1.25}
 .mail-actions a:not(.btn){color:var(--navy);border:1px solid #b3c8dd}
 .mail-actions a:not(.btn):hover{background:var(--paper);border-color:var(--blue)}
-.mail-help{justify-content:flex-start;margin-top:14px;gap:18px}
+.mail-web{display:grid;grid-template-columns:1.1fr 1.15fr .82fr;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding-block:4px}
+.mail-web a{display:flex;align-items:center;justify-content:center;min-height:44px;gap:6px;color:var(--brand);font-size:15px;font-weight:550;white-space:nowrap}
+.mail-web a:hover,.mail-web a:focus-visible{background:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.mail-web .ico{width:16px;height:16px}
+.mail-help{justify-content:flex-start;margin-top:10px;gap:18px}
 #mail-status{border-left:1px solid var(--line);padding-left:18px}
 @media(max-width:560px){
  #enquiry{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
@@ -900,11 +904,18 @@ html:lang(en) .gateway-list a{font-size:clamp(16px,1.1vw,19px);gap:10px;line-hei
  #mail-subject,#mail-message{padding:8px 9px}
  .mail-actions{grid-template-columns:1fr 1fr;gap:6px}
  .mail-actions a{min-height:44px;font-size:14px}
- .mail-actions .btn{grid-column:1/-1}
+ .mail-web a{font-size:14px;gap:3px}
+ .mail-web .ico{width:14px;height:14px}
  #enquiry-note{margin:12px 0 9px}
  .mail-help{display:block;margin-top:6px}
  #enquiry-note,#mail-status{font-size:13px}
  #mail-status{padding:0;border:0}
+}
+@media(max-width:375px){
+ .mail-actions a{font-size:13px;gap:5px}
+ .mail-actions .ico{width:16px;height:16px}
+ .mail-web .ico{display:none}
+ .mail-web a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
 }
 @media(max-height:630px) and (min-width:561px){
  .mail-content{padding-bottom:12px}
